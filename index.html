@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Estación del Sabor | Comida Rápida en Barquisimeto</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-cyan': '#00f0ff',
+                        'neon-orange': '#ff6b00',
+                        'neon-yellow': '#ffe600',
+                        'neon-green': '#25D366',
+                        'metal-dark': '#1a1a2e',
+                        'metal-mid': '#16213e',
+                        'metal-light': '#0f3460',
+                    },
+                    fontFamily: {
+                        'urban': ['Impact', 'Arial Black', 'sans-serif'],
+                        'body': ['Arial', 'Helvetica', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos personalizados para efectos neón */
+        .neon-text {
+            text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 30px #00f0ff;
+        }
+        
+        .neon-text-orange {
+            text-shadow: 0 0 10px #ff6b00, 0 0 20px #ff6b00, 0 0 30px #ff6b00;
+        }
+        
+        .neon-text-yellow {
+            text-shadow: 0 0 10px #ffe600, 0 0 20px #ffe600, 0 0 30px #ffe600;
+        }
+        
+        .metal-texture {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+        }
+        
+        .metal-texture::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.03) 10px,
+                rgba(255, 255, 255, 0.03) 20px
+            );
+            pointer-events: none;
+        }
+        
+        /* Estilo para el botón de WhatsApp */
+        .whatsapp-button {
+            animation: bounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-button:hover {
+            animation-play-state: paused;
+            transform: scale(1.2);
+            box-shadow: 0 0 20px #25D366, 0 0 40px #25D366, 0 0 60px #25D366;
+        }
+        
+        /* Efecto de resplandor para tarjetas */
+        .menu-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        
+        .menu-card:hover {
+            border-color: #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+            transform: translateY(-5px);
+        }
+        
+        /* Efecto para imágenes */
+        .food-image {
+            transition: all 0.5s ease;
+        }
+        
+        .menu-card:hover .food-image {
+            transform: scale(1.1);
+        }
+        
+        /* Estilo para el contenedor del mapa */
+        .map-container {
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+            overflow: hidden;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 450px;
+        }
+        
+        .map-container:hover {
+            border-color: #00f0ff;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+        }
+        
+        /* Estilo para el iframe del mapa */
+        .map-iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .map-iframe {
+                height: 300px;
+            }
+            .map-container {
+                min-height: 300px;
+            }
+        }
+        
+        /* Marcador personalizado */
+        .map-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            pointer-events: none;
+            text-align: center;
+        }
+        
+        .map-marker-icon {
+            font-size: 48px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body class="metal-texture min-h-screen font-body text-white">
+
+    <!-- Header -->
+    <header class="container mx-auto px-4 py-8 relative z-10">
+        <div class="text-center">
+            <h1 class="text-5xl md:text-7xl font-urban neon-text mb-4">
+                🚂 LA ESTACIÓN DEL SABOR
+            </h1>
+            <p class="text-xl md:text-2xl text-white/80 mb-2">
+                "Los mejores combos para comer rico, barato y con estilo"
+            </p>
+            <p class="text-neon-orange text-lg font-bold">
+                ¡Ven te esperamos! | 📍 Barquisimeto, Lara
+            </p>
+        </div>
+    </header>
+
+    <!-- Sección Hero - Productos Principales -->
+    <section class="container mx-auto px-4 py-12 relative z-10">
+        <h2 class="text-4xl font-urban text-center neon-text-orange mb-8">
+            🍔 PRODUCTOS ESTRELLA
+        </h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            
+            <!-- Hamburguesa -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=400&fit=crop" 
+                         alt="Hamburguesa Clásica" 
+                         class="food-image w-full h-56 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-2xl font-urban neon-text mb-2">🍔 HAMBURGUESA</h3>
+                    <p class="text-white/70 mb-3">Hamburguesa con carne a la parrilla con queso derretido, lechuga fresca y salsas especiales</p>
+                    <p class="text-2xl font-bold text-neon-cyan mb-3">Desde $1.50</p>
+                    <button class="w-full bg-neon-cyan text-metal-dark px-4 py-2 rounded-full font-bold hover:bg-opacity-80 transition-all">
+                        ¡Pedir ahora!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pepito -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSihIT8bO5rcJWbhshZCz4X28oopwOijxiieFxtgrB5zA&s=10" 
+                         alt="Pepito Venezolano" 
+                         class="food-image w-full h-56 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-2xl font-urban neon-text-orange mb-2">🥖 PEPITO</h3>
+                    <p class="text-white/70 mb-3">Pepito con carne, pollo o mixto, queso amarillo y salsas de la casa</p>
+                    <p class="text-2xl font-bold text-neon-orange mb-3">Desde $5.00</p>
+                    <button class="w-full bg-neon-orange text-white px-4 py-2 rounded-full font-bold hover:bg-opacity-80 transition-all">
+                        ¡Pedir ahora!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Perro Caliente -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1619740455993-9e612b1af08a?w=600&h=400&fit=crop" 
+                         alt="Perro Caliente" 
+                         class="food-image w-full h-56 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-2xl font-urban neon-text-yellow mb-2">🌭 PERRO CALIENTE</h3>
+                    <p class="text-white/70 mb-3">Perro caliente con salchicha premium con papas picadas, queso, cebolla y salsas a elección</p>
+                    <p class="text-2xl font-bold text-neon-yellow mb-3">Desde $2.50</p>
+                    <button class="w-full bg-neon-yellow text-metal-dark px-4 py-2 rounded-full font-bold hover:bg-opacity-80 transition-all">
+                        ¡Pedir ahora!
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección Acompañamientos -->
+    <section class="container mx-auto px-4 py-12 relative z-10">
+        <h2 class="text-4xl font-urban text-center neon-text mb-8">
+            🍟 ACOMPAÑAMIENTOS
+        </h2>
+        <div class="grid md:grid-cols-4 gap-6">
+            
+            <!-- Papas Fritas -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop" 
+                         alt="Papas Fritas" 
+                         class="food-image w-full h-40 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-bold text-neon-orange mb-2">🍟 PAPAS FRITAS</h3>
+                    <p class="text-white/70 mb-2">Crujientes y doradas</p>
+                    <p class="text-lg font-bold text-neon-cyan">$1.00</p>
+                </div>
+            </div>
+
+            <!-- Tequeños -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=400&h=300&fit=crop" 
+                         alt="Tequeños" 
+                         class="food-image w-full h-40 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-bold text-neon-cyan mb-2">🧀 TEQUEÑOS</h3>
+                    <p class="text-white/70 mb-2">6 unidades con queso</p>
+                    <p class="text-lg font-bold text-neon-orange">$1.50</p>
+                </div>
+            </div>
+
+            <!-- Nuggets -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=400&h=300&fit=crop" 
+                         alt="Nuggets de Pollo" 
+                         class="food-image w-full h-40 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-bold text-neon-yellow mb-2">🍗 NUGGETS</h3>
+                    <p class="text-white/70 mb-2">8 piezas de pollo</p>
+                    <p class="text-lg font-bold text-neon-cyan">$3.50</p>
+                </div>
+            </div>
+
+            <!-- Empanadas -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop" 
+                         alt="Empanadas" 
+                         class="food-image w-full h-40 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-bold text-neon-orange mb-2">🥟 EMPANADAS</h3>
+                    <p class="text-white/70 mb-2">Carne, pollo o queso</p>
+                    <p class="text-lg font-bold text-neon-yellow">$1.50</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección Bebidas -->
+    <section class="container mx-auto px-4 py-12 relative z-10">
+        <h2 class="text-4xl font-urban text-center neon-text-orange mb-8">
+            🥤 BEBIDAS
+        </h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            
+            <!-- Refresco de Lata -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&h=300&fit=crop" 
+                         alt="Refresco de Lata" 
+                         class="food-image w-full h-40 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-bold text-neon-cyan mb-2">🥫 REFRESCO DE LATA</h3>
+                    <p class="text-white/70 mb-2">Pepsi, Coca-Cola, Malta</p>
+                    <p class="text-lg font-bold text-neon-orange">$1.00</p>
+                </div>
+            </div>
+
+            <!-- Refresco de 1 Litro -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=400&h=300&fit=crop" 
+                         alt="Refresco de 1 Litro" 
+                         class="food-image w-full h-40 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-bold text-neon-yellow mb-2">🍾 REFRESCO 1 LITRO</h3>
+                    <p class="text-white/70 mb-2">Pepsi, Coca-Cola, Frescolita</p>
+                    <p class="text-lg font-bold text-neon-cyan">$2.50</p>
+                </div>
+            </div>
+
+            <!-- Jugos Naturales -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg overflow-hidden backdrop-blur-sm">
+                <div class="overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&h=300&fit=crop" 
+                         alt="Jugos Naturales" 
+                         class="food-image w-full h-40 object-cover">
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-bold text-neon-orange mb-2">🍊 JUGOS NATURALES</h3>
+                    <p class="text-white/70 mb-2">Naranja, fresa, mango</p>
+                    <p class="text-lg font-bold text-neon-yellow">$1.50</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección Combos Premium -->
+    <section class="container mx-auto px-4 py-12 relative z-10">
+        <h2 class="text-4xl font-urban text-center neon-text-yellow mb-8">
+            ⚡ COMBOS PREMIUM
+        </h2>
+        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            
+            <!-- Combo Estación -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg p-6 backdrop-blur-sm text-center">
+                <div class="text-6xl mb-4">🍔</div>
+                <h3 class="text-xl font-bold text-neon-orange mb-3">COMBO ESTACIÓN</h3>
+                <ul class="text-white/70 mb-4 text-left">
+                    <li>✓ Hamburguesa clásica</li>
+                    <li>✓ Papas fritas medianas</li>
+                    <li>✓ Refresco de lata</li>
+                </ul>
+                <p class="text-2xl font-bold text-neon-cyan">$6.50</p>
+            </div>
+            
+            <!-- Combo Familiar -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg p-6 backdrop-blur-sm text-center border-neon-cyan">
+                <div class="text-6xl mb-4">👨‍👩‍👧‍👦</div>
+                <h3 class="text-xl font-bold text-neon-cyan mb-3">COMBO FAMILIAR</h3>
+                <ul class="text-white/70 mb-4 text-left">
+                    <li>✓ 3 Hamburguesas o Pepitos</li>
+                    <li>✓ 2 Porciones de tequeños</li>
+                    <li>✓ Papas fritas grandes</li>
+                    <li>✓ 3 Bebidas grandes</li>
+                </ul>
+                <p class="text-2xl font-bold text-neon-orange">$15.99</p>
+            </div>
+            
+            <!-- Combo Universitario -->
+            <div class="menu-card bg-metal-dark/80 rounded-lg p-6 backdrop-blur-sm text-center">
+                <div class="text-6xl mb-4">🎓</div>
+                <h3 class="text-xl font-bold text-neon-yellow mb-3">COMBO UNIVERSITARIO</h3>
+                <ul class="text-white/70 mb-4 text-left">
+                    <li>✓ Perro caliente o Pepito</li>
+                    <li>✓ Papas fritas pequeñas</li>
+                    <li>✓ Jugo natural</li>
+                </ul>
+                <p class="text-2xl font-bold text-neon-cyan">$4.99</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Sección Ubicación con Google Maps CORREGIDO -->
+    <section class="container mx-auto px-4 py-12 relative z-10">
+        <h2 class="text-4xl font-urban text-center neon-text mb-8">
+            📍 ENCUÉNTRANOS
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            
+            <!-- Información de ubicación -->
+            <div class="space-y-6">
+                <div class="menu-card bg-metal-dark/80 rounded-lg p-6 backdrop-blur-sm">
+                    <h3 class="text-2xl font-bold text-neon-cyan mb-4">📍 Dirección</h3>
+                    <p class="text-xl text-white/80 mb-2">
+                        Carrera 19 entre Calle 29 y 30
+                    </p>
+                    <p class="text-lg text-white/60 mb-4">
+                        Barquisimeto, Estado Lara, Venezuela
+                    </p>
+                    
+                    <h3 class="text-2xl font-bold text-neon-orange mb-4">🚗 Zonas de Entrega</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-metal-light px-4 py-2 rounded-full text-sm">Centro</span>
+                        <span class="bg-metal-light px-4 py-2 rounded-full text-sm">Este</span>
+                        <span class="bg-metal-light px-4 py-2 rounded-full text-sm">Cabudare</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-neon-yellow mb-4">⏰ Horario</h3>
+                    <p class="text-white/70">
+                        Lunes a Domingo
+                        <br>
+                        12:00 PM - 10:00 PM
+                    </p>
+                </div>
+                
+                <!-- Botones de acción -->
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Carrera+19+entre+Calle+29+y+30+Barquisimeto" 
+                       target="_blank" 
+                       class="block w-full bg-neon-cyan text-metal-dark text-center px-6 py-4 rounded-lg font-bold text-lg hover:bg-opacity-80 transition-all">
+                        🧭 CÓMO LLEGAR
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=10.0678,-69.3474" 
+                       target="_blank" 
+                       class="block w-full bg-neon-orange text-white text-center px-6 py-4 rounded-lg font-bold text-lg hover:bg-opacity-80 transition-all">
+                        📍 VER MAPA
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mapa de Google Maps CORREGIDO -->
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps?q=Carrera+19+entre+Calle+29+y+30+Barquisimeto+Venezuela&output=embed"
+                    class="map-iframe"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                
+                <!-- Marcador animado -->
+                <div class="map-marker">
+                    <div class="map-marker-icon">📍</div>
+                    <div class="bg-metal-dark text-white text-xs px-3 py-1 rounded-full mt-1 shadow-lg">
+                        <strong>La Estación del Sabor</strong>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="#" id="whatsapp-button" 
+       class="whatsapp-button fixed bottom-6 right-6 z-50 bg-[#25D366] rounded-full p-4 shadow-2xl cursor-pointer"
+       aria-label="Contactar por WhatsApp">
+        
+        <!-- Icono de WhatsApp -->
+        <svg class="w-12 h-12 md:w-16 md:h-16" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Script JavaScript -->
+    <script>
+        // ============================================
+        // CONFIGURACIÓN DEL BOTÓN DE WHATSAPP
+        // ============================================
+        
+        const PHONE_NUMBER = '584124967840';
+        
+        const MESSAGE = '¡Hola! 🚂 Vengo de La Estación del Sabor\n\n' +
+                       'Me gustaría hacer un pedido:\n\n' +
+                       '📋 MENÚ DISPONIBLE:\n' +
+                       '• Hamburguesas - Desde $5.00\n' +
+                       '• Pepitos - Desde $4.50\n' +
+                       '• Perros Calientes - Desde $3.50\n\n' +
+                       '🍟 ACOMPAÑAMIENTOS:\n' +
+                       '• Papas Fritas - $2.00\n' +
+                       '• Tequeños (6) - $3.00\n' +
+                       '• Nuggets (8) - $3.50\n' +
+                       '• Empanadas - $1.50\n\n' +
+                       '🥤 BEBIDAS:\n' +
+                       '• Refresco de Lata - $1.00\n' +
+                       '• Refresco 1 Litro - $2.50\n' +
+                       '• Jugos Naturales - $1.50\n\n' +
+                       '⚡ COMBOS:\n' +
+                       '• Combo Estación - $6.50\n' +
+                       '• Combo Familiar - $15.99\n' +
+                       '• Combo Universitario - $4.99\n\n' +
+                       'Por favor indíquenme:\n' +
+                       '1. ¿Qué desea ordenar?\n' +
+                       '2. Dirección de entrega\n' +
+                       '3. ¿Alguna especificación especial?\n\n' +
+                       '¡Gracias! 😊';
+        
+        function createWhatsAppLink(phone, message) {
+            const encodedMessage = encodeURIComponent(message);
+            return `https://wa.me/${phone}?text=${encodedMessage}`;
+        }
+        
+        const whatsappButton = document.getElementById('whatsapp-button');
+        
+        whatsappButton.addEventListener('click', function(event) {
+            event.preventDefault();
+            const whatsappUrl = createWhatsAppLink(PHONE_NUMBER, MESSAGE);
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            console.log('🤖 Abriendo WhatsApp con pedido...');
+        });
+        
+        console.log('✅ La Estación del Sabor - Sistema listo');
+        console.log('📍 Ubicación: Carrera 19 entre Calle 29 y 30, Barquisimeto');
+        console.log('📱 WhatsApp:', PHONE_NUMBER);
+    </script>
+
+    <!-- Footer -->
+    <footer class="container mx-auto px-4 py-8 text-center relative z-10">
+        <p class="text-white/50">
+            📍 Carrera 19 entre Calle 29 y 30, Barquisimeto, Estado Lara
+        </p>
+        <p class="text-white/50 mt-2">
+            📞 WhatsApp: +58 412-4967840
+        </p>
+        <p class="text-white/50 mt-2">
+            ⏰ Lunes a Domingo: 12:00 PM - 10:00 PM
+        </p>
+        <p class="text-white/50 mt-2">
+            © 2024 La Estación del Sabor - Todos los derechos reservados
+        </p>
+    </footer>
+
+</body>
+</html>
